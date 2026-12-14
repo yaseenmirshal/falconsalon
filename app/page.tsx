@@ -1,69 +1,165 @@
-import Image from "next/image";
+
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { FaInstagram, FaFacebookF } from "react-icons/fa6";
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [arabic, setArabic] = useState(false);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
+
+      tl.fromTo(
+        ".hero-image",
+        { scale: 1.15, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 2 }
+      )
+        .fromTo(
+          ".hero-logo",
+          { y: -20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8 },
+          "-=1"
+        )
+        .fromTo(
+          ".hero-content > *",
+          { y: 35, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.2 },
+          "-=0.5"
+        )
+        .fromTo(
+          ".hero-social",
+          { opacity: 0, y: 15 },
+          { opacity: 1, y: 0, duration: 0.8 },
+          "-=0.3"
+        );
+
+      gsap.to(".floating-glow", {
+        y: -20,
+        duration: 3,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main
+      ref={heroRef}
+      dir={arabic ? "rtl" : "ltr"}
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#11100e] text-white"
+    >
+      {/* Background Image */}
+      <div
+        className="hero-image absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2400&q=90')",
+        }}
+      />
+
+      {/* Background Overlays */}
+      <div className="absolute inset-0 bg-black/50" />
+
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/70" />
+
+      <div className="floating-glow pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c5a477]/10 blur-[120px]" />
+
+      {/* Header */}
+      <header className="absolute left-0 right-0 top-0 z-20 flex items-center justify-between px-7 py-7 md:px-16 md:py-10">
+        <div className="hero-logo">
+          <h2 className="text-xl font-semibold tracking-[0.25em]">
+            FALCON<span className="text-[#c5a477]">.</span>
+          </h2>
+
+          <p className="mt-1 text-[8px] tracking-[0.55em] text-[#d5b88d]">
+            SALON & BEAUTY
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+
+        <button
+          onClick={() => setArabic(!arabic)}
+          className="border border-white/40 px-4 py-2 text-xs tracking-widest transition hover:border-[#c5a477] hover:text-[#d5b88d]"
+        >
+          {arabic ? "ENGLISH" : "العربية"}
+        </button>
+      </header>
+
+      {/* Hero Content */}
+      <section className="hero-content relative z-10 mx-auto w-full max-w-5xl px-6 pt-20 text-center">
+        <div className="mb-8 flex items-center justify-center gap-3">
+          <span className="h-px w-10 bg-[#c5a477]" />
+
+          <span className="text-[10px] tracking-[0.4em] text-[#e0c49b] md:text-xs">
+            {arabic
+              ? "تجربة جمال فاخرة"
+              : "A LUXURY BEAUTY EXPERIENCE"}
+          </span>
+
+          <span className="h-px w-10 bg-[#c5a477]" />
+        </div>
+
+        <h1 className="font-serif text-6xl font-light leading-tight tracking-tight sm:text-7xl md:text-9xl">
+          <span className="block">
+            {arabic ? "قريباً" : "COMING"}
+          </span>
+
+          <span className="mt-1 block italic text-[#d5b88d]">
+            {arabic ? "بكل أناقة" : "SOON."}
+          </span>
+        </h1>
+
+        <p className="mx-auto mt-8 max-w-lg text-sm leading-8 text-white/75 md:text-base">
+          {arabic
+            ? "وجهة جديدة للجمال والأناقة والعناية الذاتية في دبي."
+            : "A new destination for beauty, elegance and self-care is arriving in Dubai."}
+        </p>
+
+        <div className="mt-12 inline-flex items-center gap-3 border border-[#c5a477]/60 bg-black/20 px-7 py-4 backdrop-blur-sm">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#d5b88d]" />
+
+          <span className="text-[10px] tracking-[0.3em] text-[#e5c9a0]">
+            {arabic ? "ترقبوا الافتتاح" : "STAY TUNED"}
+          </span>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="hero-social absolute bottom-7 left-0 right-0 z-20 flex items-center justify-between px-7 md:px-16">
+        <span className="text-[9px] tracking-[0.25em] text-white/60">
+          DUBAI · UAE
+        </span>
+
+        <div className="flex items-center gap-5">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://www.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Instagram"
+            className="text-white/70 transition hover:text-[#d5b88d]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            <FaInstagram size={18} />
           </a>
+
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://www.facebook.com/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Facebook"
+            className="text-white/70 transition hover:text-[#d5b88d]"
           >
-            Documentation
+            <FaFacebookF size={17} />
           </a>
         </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
