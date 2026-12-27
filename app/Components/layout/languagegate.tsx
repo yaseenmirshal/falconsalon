@@ -14,13 +14,22 @@ export default function LanguageGate({
 }) {
   const [showSelector, setShowSelector] = useState(true);
 
-  const chooseLanguage = (language: Language) => {
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-      language === "ar" ? "rtl" : "ltr";
+  
+const chooseLanguage = (language: Language) => {
+  document.documentElement.lang = language;
+  document.documentElement.dir =
+    language === "ar" ? "rtl" : "ltr";
 
-    setShowSelector(false);
-  };
+  // Reset website position to the Hero section
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant",
+  });
+
+  setShowSelector(false);
+};
+
 
   return (
     <>

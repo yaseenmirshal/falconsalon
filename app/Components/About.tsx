@@ -118,7 +118,7 @@ export default function About() {
             <span className="h-px w-6 shrink-0 bg-[#AE9165] sm:w-9" />
 
             <span
-              className={`whitespace-nowrap text-[9px] font-semibold text-[#987D57] sm:text-[10px] ${
+              className={`whitespace-nowrap text-[13px] font-semibold text-[#987D57] sm:text-[12px] lg:text-[11px] ${
                 isArabic
                   ? "tracking-normal"
                   : "tracking-[0.16em] sm:tracking-[0.25em]"
@@ -129,7 +129,7 @@ export default function About() {
           </div>
 
           <span
-            className={`hidden text-[10px] text-[#9B9489] sm:block ${
+            className={`hidden text-[12px] text-[#9B9489] sm:block ${
               isArabic ? "" : "tracking-[0.2em]"
             }`}
           >
@@ -173,7 +173,7 @@ export default function About() {
                 }`}
               >
                 <p
-                  className={`text-[8px] text-white/75 sm:text-[9px] ${
+                  className={`text-[11px] text-white/85 sm:text-[12px] ${
                     isArabic
                       ? ""
                       : "tracking-[0.25em] sm:tracking-[0.3em]"
@@ -183,7 +183,7 @@ export default function About() {
                 </p>
 
                 <p
-                  className={`mt-2 text-2xl text-white sm:text-4xl ${
+                  className={`mt-2 text-3xl text-white sm:text-4xl ${
                     isArabic
                       ? "font-[var(--font-arabic)]"
                       : "font-[var(--font-serif)] italic"
@@ -259,7 +259,7 @@ export default function About() {
             }`}
           >
             <p
-              className={`mb-4 text-[9px] font-semibold text-[#987D57] sm:mb-5 sm:text-[10px] ${
+              className={`mb-4 text-[13px] font-semibold text-[#987D57] sm:mb-5 sm:text-[13px] ${
                 isArabic ? "" : "tracking-[0.25em] sm:tracking-[0.28em]"
               }`}
             >
@@ -299,9 +299,9 @@ export default function About() {
 
             {/* Description */}
             <p
-              className={`mt-5 max-w-[490px] text-[13px] leading-[1.85] text-[#706B63] sm:mt-6 sm:text-[14px] sm:leading-[1.9] ${
+              className={`mt-5 max-w-[560px] text-[19px] leading-[1.9] text-[#625D55] sm:mt-6 sm:text-[18px] sm:leading-[1.95] lg:text-[16px] ${
                 isArabic
-                  ? "font-[var(--font-arabic)] text-[14px] leading-[2.2] sm:text-[15px]"
+                  ? "font-[var(--font-arabic)] text-[21px] leading-[2.1] sm:text-[20px] lg:text-[18px]"
                   : ""
               }`}
             >
@@ -333,7 +333,7 @@ export default function About() {
                   </span>
 
                   <h3
-                    className={`mt-2 text-xl text-[#242321] transition-colors duration-300 group-hover:text-[#AD9169] ${
+                    className={`mt-2 text-[26px] text-[#242321] transition-colors duration-300 group-hover:text-[#AD9169] sm:text-[27px] ${
                       isArabic
                         ? "font-[var(--font-arabic)]"
                         : "font-[var(--font-serif)]"
@@ -343,8 +343,8 @@ export default function About() {
                   </h3>
 
                   <p
-                    className={`mt-1 max-w-[190px] text-[10px] leading-[1.7] text-[#777168] sm:text-[11px] ${
-                      isArabic ? "leading-[2]" : ""
+                    className={`mt-2 max-w-[260px] text-[17px] leading-[1.85] text-[#625D55] sm:text-[15px] lg:text-[13px] ${
+                      isArabic ? "leading-[2.1] text-[18px] sm:text-[16px]" : ""
                     }`}
                   >
                     {feature.description[language]}
@@ -356,7 +356,7 @@ export default function About() {
             {/* CTA */}
             <a
               href="#services"
-              className={`group mt-7 inline-flex min-h-[48px] items-center justify-center gap-4 rounded-full bg-[#242321] px-6 py-3.5 text-[9px] font-semibold text-[#F8F6F2] transition-all duration-300 hover:bg-[#AD9169] sm:mt-8 sm:gap-5 sm:px-7 sm:text-[10px] ${
+              className={`group mt-7 inline-flex min-h-[48px] items-center justify-center gap-4 rounded-full bg-[#242321] px-7 py-4 text-[14px] font-semibold text-[#F8F6F2] transition-all duration-300 hover:bg-[#AD9169] sm:mt-8 sm:gap-5 sm:px-8 sm:text-[13px] ${
                 isArabic
                   ? "font-[var(--font-arabic)]"
                   : "tracking-[0.13em]"
