@@ -49,9 +49,13 @@ const timeSlots = [
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Contact() {
+  // LANGUAGE
   const [language, setLanguage] = useState<"en" | "ar">("en");
 
+  // DATE
   const [today, setToday] = useState("");
+
+  // FORM STATES
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
@@ -61,13 +65,19 @@ export default function Contact() {
 
   const isArabic = language === "ar";
 
+  // DETECT LANGUAGE CHANGES FROM NAVBAR
   useEffect(() => {
     const updateLanguage = () => {
-      setLanguage(document.documentElement.lang === "ar" ? "ar" : "en");
+      const currentLanguage =
+        document.documentElement.lang === "ar" ? "ar" : "en";
+
+      setLanguage(currentLanguage);
     };
 
-    updateLanguage();
+    // Read the current language asynchronously.
+    const timeoutId = window.setTimeout(updateLanguage, 0);
 
+    // Observe future language changes.
     const observer = new MutationObserver(updateLanguage);
 
     observer.observe(document.documentElement, {
@@ -75,18 +85,29 @@ export default function Contact() {
       attributeFilter: ["lang", "dir"],
     });
 
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(timeoutId);
+      observer.disconnect();
+    };
   }, []);
 
+  // GET TODAY'S DATE IN THE BROWSER
+  // This avoids Next.js blocking-prerender-current-time-client errors.
   useEffect(() => {
-    const localDate = new Date();
-    const year = localDate.getFullYear();
-    const month = String(localDate.getMonth() + 1).padStart(2, "0");
-    const day = String(localDate.getDate()).padStart(2, "0");
+    const timeoutId = window.setTimeout(() => {
+      const localDate = new Date();
 
-    setToday(`${year}-${month}-${day}`);
+      const year = localDate.getFullYear();
+      const month = String(localDate.getMonth() + 1).padStart(2, "0");
+      const day = String(localDate.getDate()).padStart(2, "0");
+
+      setToday(`${year}-${month}-${day}`);
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
+  // TOGGLE SERVICE SELECTION
   const toggleService = (service: string) => {
     setSelectedServices((current) =>
       current.includes(service)
@@ -95,6 +116,7 @@ export default function Contact() {
     );
   };
 
+  // WHATSAPP BOOKING SUBMISSION
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -158,6 +180,7 @@ export default function Contact() {
       }`}
     >
       <div className="mx-auto max-w-[1500px]">
+
         {/* SECTION HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -173,8 +196,10 @@ export default function Contact() {
             </span>
 
             <h2
-              className={`font-[var(--font-serif)] text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl ${
-                isArabic ? "font-[var(--font-arabic)]" : ""
+              className={`text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl ${
+                isArabic
+                  ? "font-[var(--font-arabic)]"
+                  : "font-[var(--font-serif)]"
               }`}
             >
               {isArabic ? (
@@ -200,6 +225,7 @@ export default function Contact() {
 
         {/* MAIN LAYOUT */}
         <div className="grid items-start gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:gap-6">
+
           {/* BOOKING FORM */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -214,7 +240,13 @@ export default function Contact() {
                   {isArabic ? "المواعيد" : "APPOINTMENT"}
                 </span>
 
-                <h3 className="mt-1 font-[var(--font-serif)] text-2xl sm:text-3xl">
+                <h3
+                  className={`mt-1 text-2xl sm:text-3xl ${
+                    isArabic
+                      ? "font-[var(--font-arabic)]"
+                      : "font-[var(--font-serif)]"
+                  }`}
+                >
                   {isArabic ? "احجز موعدك" : "Book an Appointment"}
                 </h3>
               </div>
@@ -225,10 +257,12 @@ export default function Contact() {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+
               {/* PERSONAL DETAILS */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-semibold text-[#555047]">
                   {isArabic ? "الاسم *" : "Your Name *"}
+
                   <input
                     required
                     type="text"
@@ -244,6 +278,7 @@ export default function Contact() {
 
                 <label className="block text-xs font-semibold text-[#555047]">
                   {isArabic ? "رقم الهاتف *" : "Phone Number *"}
+
                   <input
                     required
                     type="tel"
@@ -262,6 +297,7 @@ export default function Contact() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-semibold text-[#555047]">
                   {isArabic ? "التاريخ المفضل *" : "Preferred Date *"}
+
                   <div className="relative">
                     <CalendarDays
                       size={17}
@@ -271,7 +307,7 @@ export default function Contact() {
                     <input
                       required
                       type="date"
-                      min={today}
+                      min={today || undefined}
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
                       className={`${inputClass} pe-11`}
@@ -281,6 +317,7 @@ export default function Contact() {
 
                 <label className="block text-xs font-semibold text-[#555047]">
                   {isArabic ? "الوقت المفضل *" : "Preferred Time *"}
+
                   <div className="relative">
                     <Clock3
                       size={17}
@@ -355,6 +392,7 @@ export default function Contact() {
               {/* ADDITIONAL MESSAGE */}
               <label className="block text-xs font-semibold text-[#555047]">
                 {isArabic ? "رسالة إضافية " : "Additional Message "}
+
                 <span className="font-normal text-[#A59C90]">
                   {isArabic ? "(اختياري)" : "(Optional)"}
                 </span>
@@ -376,7 +414,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={selectedServices.length === 0}
-                className="group flex min-h-13 w-full items-center justify-center gap-3 rounded-xl bg-[#242321] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#A58A62] disabled:cursor-not-allowed "
+                className="group flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#242321] px-5 py-4 text-sm font-semibold text-white transition hover:bg-[#A58A62] disabled:cursor-not-allowed"
               >
                 <MessageCircle size={18} />
 
@@ -404,13 +442,20 @@ export default function Contact() {
             transition={{ duration: 0.7, delay: 0.1, ease }}
             className="flex flex-col gap-4"
           >
+
             {/* CONTACT CARD */}
             <div className="rounded-2xl border border-[#EAE4DA] bg-white p-5 shadow-[0_12px_45px_rgba(36,35,33,0.035)] sm:p-7">
               <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58A62]">
                 {isArabic ? "نحن هنا لخدمتك" : "WE'RE HERE FOR YOU"}
               </span>
 
-              <h3 className="mt-2 font-[var(--font-serif)] text-3xl leading-tight sm:text-4xl">
+              <h3
+                className={`mt-2 text-3xl leading-tight sm:text-4xl ${
+                  isArabic
+                    ? "font-[var(--font-arabic)]"
+                    : "font-[var(--font-serif)]"
+                }`}
+              >
                 {isArabic ? (
                   <>
                     لنتحدث عن
@@ -435,6 +480,8 @@ export default function Contact() {
               <div className="my-6 h-px bg-[#EEE9E1]" />
 
               <div className="space-y-5">
+
+                {/* WHATSAPP / PHONE */}
                 <a
                   href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
@@ -464,6 +511,7 @@ export default function Contact() {
                   />
                 </a>
 
+                {/* SERVICES */}
                 <div className="flex items-center gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4F0E9] text-[#A58A62]">
                     <Scissors size={19} />
@@ -480,6 +528,7 @@ export default function Contact() {
                   </span>
                 </div>
 
+                {/* LOCATION */}
                 <div className="flex items-center gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F4F0E9] text-[#A58A62]">
                     <MapPin size={19} />
@@ -510,7 +559,13 @@ export default function Contact() {
                   <Phone size={19} />
                 </span>
 
-                <h4 className="mt-4 font-[var(--font-serif)] text-2xl sm:text-3xl">
+                <h4
+                  className={`mt-4 text-2xl sm:text-3xl ${
+                    isArabic
+                      ? "font-[var(--font-arabic)]"
+                      : "font-[var(--font-serif)]"
+                  }`}
+                >
                   {isArabic ? "تحتاج إلى إجابة سريعة؟" : "Need a Quick Answer?"}
                 </h4>
 
@@ -526,7 +581,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E9DFD0] px-5 py-3 text-xs font-semibold text-[#242321] transition hover:bg-white"
                 >
-                  {isArabic ? "تواصل معنا الآن" : "Call Us Now"}
+                  {isArabic ? "تواصل معنا الآن" : "Contact Us Now"}
                   <ArrowUpRight size={15} />
                 </a>
               </div>

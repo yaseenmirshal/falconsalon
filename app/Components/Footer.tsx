@@ -79,6 +79,7 @@ export default function Footer() {
   const isArabic = language === "ar";
   const arabicFont = isArabic ? "font-[var(--font-arabic)]" : "";
 
+  // Detect language changes from the Navbar
   useEffect(() => {
     const updateLanguage = () => {
       setLanguage(
@@ -98,12 +99,12 @@ export default function Footer() {
     return () => observer.disconnect();
   }, []);
 
-  const currentYear = new Date().getFullYear();
-
   const content = {
     eyebrow: isArabic ? "أسلوبك. حرفيتنا." : "YOUR STYLE. OUR CRAFT.",
     heading: isArabic ? "تألّق بمظهرك." : "Look Sharp.",
-    headingAccent: isArabic ? "واستمتع بالتميّز." : "Feel Exceptional.",
+    headingAccent: isArabic
+      ? "واستمتع بالتميّز."
+      : "Feel Exceptional.",
     description: isArabic
       ? "خصص وقتاً لنفسك. اكتشف تجربة عناية مصممة لتناسب أسلوبك وراحتك وثقتك بنفسك."
       : "Make time for yourself. Discover a grooming experience designed around your style, comfort and confidence.",
@@ -114,11 +115,15 @@ export default function Footer() {
     explore: isArabic ? "استكشف" : "EXPLORE",
     ourServices: isArabic ? "خدماتنا" : "OUR SERVICES",
     getInTouch: isArabic ? "تواصل معنا" : "GET IN TOUCH",
-    location: "Shakhbout City, Abu Dhabi, UAE",
+    location: isArabic
+      ? "مدينة شخبوط، أبوظبي، الإمارات"
+      : "Shakhbout City, Abu Dhabi, UAE",
     crafted: isArabic
       ? "صُنع بعناية واهتمام بالتفاصيل."
       : "Crafted with attention to detail.",
-    rights: isArabic ? "جميع الحقوق محفوظة." : "All rights reserved.",
+    rights: isArabic
+      ? "جميع الحقوق محفوظة."
+      : "All rights reserved.",
     backToTop: isArabic ? "العودة إلى الأعلى" : "Back to top",
   };
 
@@ -131,7 +136,9 @@ export default function Footer() {
 
         {/* Decorative circles */}
         <div className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full border border-white/[0.06] sm:h-[550px] sm:w-[550px]" />
+
         <div className="pointer-events-none absolute -right-24 -top-24 h-[300px] w-[300px] rounded-full border border-white/[0.06] sm:h-[420px] sm:w-[420px]" />
+
         <div className="pointer-events-none absolute -bottom-48 -left-40 h-[420px] w-[420px] rounded-full border border-white/[0.05]" />
 
         <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-14">
@@ -144,7 +151,13 @@ export default function Footer() {
                 {content.eyebrow}
               </span>
 
-              <h2 className={`font-[var(--font-serif)] text-[clamp(2.8rem,7vw,6rem)] leading-[0.98] tracking-tight ${arabicFont}`}>
+              <h2
+                className={`text-[clamp(2.8rem,7vw,6rem)] leading-[0.98] tracking-tight ${
+                  isArabic
+                    ? "font-[var(--font-arabic)]"
+                    : "font-[var(--font-serif)]"
+                }`}
+              >
                 {content.heading}
                 <br />
                 <span className="italic text-[#C6AA7D]">
@@ -162,6 +175,7 @@ export default function Footer() {
               className="group inline-flex w-fit shrink-0 items-center gap-5 rounded-full border border-[#C6AA7D]/60 bg-[#C6AA7D] py-2 pl-6 pr-2 text-sm font-semibold text-[#242321] transition hover:bg-[#E9DFD0]"
             >
               {content.book}
+
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#242321] text-white transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={19} />
               </span>
@@ -256,6 +270,7 @@ export default function Footer() {
                     size={17}
                     className="mt-0.5 shrink-0 text-[#C6AA7D]"
                   />
+
                   <span dir="ltr">+971 58 587 7664</span>
                 </a>
 
@@ -267,6 +282,7 @@ export default function Footer() {
                     size={17}
                     className="mt-0.5 shrink-0 text-[#C6AA7D]"
                   />
+
                   <span dir="ltr">+971 58 587 7664</span>
                 </a>
 
@@ -275,6 +291,7 @@ export default function Footer() {
                     size={17}
                     className="mt-0.5 shrink-0 text-[#C6AA7D]"
                   />
+
                   <span>{content.location}</span>
                 </div>
               </div>
@@ -298,7 +315,7 @@ export default function Footer() {
           {/* Bottom bar */}
           <div className="flex flex-col items-center justify-between gap-5 py-6 text-center sm:flex-row sm:text-start">
             <p className="text-[11px] text-white/40">
-              © {currentYear}{" "}
+              © 2026{" "}
               <a
                 href="https://ranzomtech.com/"
                 target="_blank"
