@@ -146,10 +146,12 @@ export default function Navbar() {
             <span>
               {isArabic ? "احجز موعدك" : "BOOK NOW"}
             </span>
-            <ArrowUpRight
-              size={16}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
+          <ArrowUpRight
+  size={16}
+  strokeWidth={1.8}
+  absoluteStrokeWidth
+  className="!block !shrink-0 !text-current transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+/>
           </a>
 
           {/* Mobile Menu Toggle */}
