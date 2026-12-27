@@ -409,51 +409,57 @@ const currentSlide = slides[activeSlide] ?? slides[0];
         </div>
       </div>
 
-      {/* BENEFITS STRIP */}
-      <div className="mx-auto mt-4 max-w-[1600px] overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#191816] sm:mt-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit, index) => (
-            <motion.div
-              key={benefit.title.en}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-                ease,
-              }}
-              className={`group flex items-center gap-5 border-b border-white/[0.08] px-6 py-7 last:border-b-0 sm:px-8 lg:border-b-0 lg:border-r lg:px-7 lg:py-8 lg:last:border-r-0 xl:px-9 ${
-                isArabic ? "flex-row-reverse text-right" : ""
-              }`}
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#B99B6C]/30 font-[var(--font-serif)] text-[29px] text-[#C6AA7D] transition-all duration-500 group-hover:border-[#C6AA7D] group-hover:bg-[#C6AA7D]/10">
-                {benefit.icon}
-              </span>
+     
+{/* BENEFITS STRIP */}
+<div className="mx-auto mt-4 max-w-[1600px] overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#191816] sm:mt-6">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+    {benefits.map((benefit, index) => (
+      <motion.div
+        key={benefit.title.en}
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{
+          duration: 0.6,
+          delay: index * 0.1,
+          ease,
+        }}
+        className={`group flex items-center gap-5 border-b border-white/[0.08] px-6 py-7 last:border-b-0 sm:px-8 lg:border-b-0 lg:border-r lg:px-7 lg:py-8 lg:last:border-r-0 xl:px-9 ${
+          isArabic ? "flex-row-reverse text-right" : ""
+        }`}
+      >
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#B99B6C]/30 font-[var(--font-serif)] text-[32px] text-[#C6AA7D] transition-all duration-500 group-hover:border-[#C6AA7D] group-hover:bg-[#C6AA7D]/10">
+          {benefit.icon}
+        </span>
 
-              <div className="min-w-0">
-                <h3
-                  className={`text-[10px] font-semibold text-[#F5F0E8] sm:text-[11px] ${
-                    isArabic
-                      ? "font-[var(--font-arabic)] tracking-normal"
-                      : "tracking-[0.1em]"
-                  }`}
-                >
-                  {benefit.title[language]}
-                </h3>
+        <div className="min-w-0">
+         
+<h3
+  className={`font-semibold text-[#F5F0E8] ${
+    isArabic
+      ? "font-[var(--font-arabic)] text-[18px] leading-relaxed tracking-normal sm:text-[17px] lg:text-[15px]"
+      : "text-[14px] tracking-[0.08em] sm:text-[13px] lg:text-[12px]"
+  }`}
+>
+  {benefit.title[language]}
+</h3>
 
-                <p
-                  className={`mt-2 max-w-[190px] text-[11px] leading-[1.8] text-[#A49C91] ${
-                    isArabic ? "font-[var(--font-arabic)]" : ""
-                  }`}
-                >
-                  {benefit.description[language]}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+<p
+  className={`mt-2 max-w-[220px] leading-[1.9] text-[#A49C91] ${
+    isArabic
+      ? "font-[var(--font-arabic)] text-[16px] sm:text-[15px] lg:text-[14px]"
+      : "text-[14px] sm:text-[13px] lg:text-[12px]"
+  }`}
+>
+  {benefit.description[language]}
+</p>
+
         </div>
-      </div>
+      </motion.div>
+    ))}
+  </div>
+</div>
+
     </section>
   );
 }
