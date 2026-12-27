@@ -269,8 +269,7 @@ const currentSlide = slides[activeSlide] ?? slides[0];
   </a>
 </div>
 
-
-            {/* Brand Signature */}
+            {/* Brand Signatur */}
             <div
               className={`mt-12 flex items-center gap-4 border-t border-white/10 pt-7 ${
                 isArabic ? "flex-row-reverse" : ""
