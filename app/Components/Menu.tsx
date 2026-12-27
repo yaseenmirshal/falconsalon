@@ -3,6 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 
 type Service = [string, string, string];
 
@@ -372,9 +376,13 @@ export default function Services() {
                         {isArabic ? category.nameAr : category.name}
                       </span>
 
-                      <span className="ms-auto text-sm opacity-60 transition-transform group-hover:translate-x-1">
-                        {isArabic ? "←" : "→"}
-                      </span>
+                     <span className="inline-flex shrink-0 items-center transition-transform duration-300 group-hover:translate-x-1">
+  {isArabic ? (
+    <ArrowLeft size={16} strokeWidth={1.6} />
+  ) : (
+    <ArrowRight size={16} strokeWidth={1.6} />
+  )}
+</span>
                     </button>
                   );
                 })}
@@ -523,9 +531,13 @@ export default function Services() {
             className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C6AA7D] px-7 py-3 text-sm font-semibold text-[#171512] transition-all duration-300 hover:bg-[#D7BD96]"
           >
             {isArabic ? "احجز موعدك" : "Book An Appointment"}
-            <span className="ms-2" aria-hidden="true">
-              {isArabic ? "↙" : "↗"}
-            </span>
+            <span className="inline-flex shrink-0 items-center transition-transform duration-300 group-hover:translate-x-1">
+  {isArabic ? (
+    <ArrowLeft size={16} strokeWidth={1.6} />
+  ) : (
+    <ArrowRight size={16} strokeWidth={1.6} />
+  )}
+</span>
           </a>
         </motion.div>
       </div>

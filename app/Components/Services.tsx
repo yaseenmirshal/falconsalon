@@ -3,6 +3,12 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowUpRight,
+  ArrowUpLeft,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -504,9 +510,13 @@ export default function Services() {
                     {service.number}
                   </span>
 
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-500 group-hover:rotate-45 group-hover:border-[#C6AA7D] group-hover:bg-[#C6AA7D] group-hover:text-[#242321]">
-                    {isArabic ? "↖" : "↗"}
-                  </span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-500 group-hover:border-[#C6AA7D] group-hover:bg-[#C6AA7D] group-hover:text-[#242321]">
+  {isArabic ? (
+    <ArrowUpLeft size={18} strokeWidth={1.5} />
+  ) : (
+    <ArrowUpRight size={18} strokeWidth={1.5} />
+  )}
+</span>
                 </div>
 
                 {/* CARD CONTENT */}
@@ -602,9 +612,13 @@ export default function Services() {
                         ? "Close Details"
                         : "Explore Service"}
 
-                    <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
-                      {isArabic ? "←" : "→"}
-                    </span>
+                  <span className="inline-flex shrink-0 items-center transition-transform duration-300 group-hover:translate-x-1">
+  {isArabic ? (
+    <ArrowLeft size={16} strokeWidth={1.6} />
+  ) : (
+    <ArrowRight size={16} strokeWidth={1.6} />
+  )}
+</span>
                   </button>
                 </div>
               </motion.article>
