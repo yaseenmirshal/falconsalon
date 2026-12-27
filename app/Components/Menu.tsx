@@ -496,7 +496,13 @@ export default function Services() {
                     className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#C6AA7D] transition-colors hover:text-[#F8F5F0]"
                   >
                     {isArabic ? "احجز هذه الخدمة" : "Book this service"}
-                    <span aria-hidden="true">{isArabic ? "↙" : "↗"}</span>
+                     <span className="inline-flex shrink-0 items-center transition-transform duration-300 group-hover:translate-x-1">
+  {isArabic ? (
+    <ArrowLeft size={16} strokeWidth={1.6} />
+  ) : (
+    <ArrowRight size={16} strokeWidth={1.6} />
+  )}
+</span>
                   </a>
                 </div>
               </motion.div>
