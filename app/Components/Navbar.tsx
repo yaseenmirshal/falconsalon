@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
+  ArrowLeft,
   Menu,
   X,
   Languages,
@@ -119,7 +120,6 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-
           {/* Language Switch */}
           <button
             onClick={toggleLanguage}
@@ -146,12 +146,13 @@ export default function Navbar() {
             <span>
               {isArabic ? "احجز موعدك" : "BOOK NOW"}
             </span>
-          <ArrowUpRight
-  size={16}
-  strokeWidth={1.8}
-  absoluteStrokeWidth
-  className="!block !shrink-0 !text-current transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-/>
+
+            <ArrowUpRight
+              size={16}
+              strokeWidth={1.8}
+              absoluteStrokeWidth
+              className="block shrink-0 text-current transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
 
           {/* Mobile Menu Toggle */}
@@ -183,22 +184,40 @@ export default function Navbar() {
         }`}
       >
         <div className="px-5 pb-5 pt-3 sm:px-7">
-
           {/* Mobile Navigation Links */}
           <div className="flex flex-col">
-            {navLinks.map((link, index) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
                 className="group flex items-center justify-between border-b border-[#DED6CA] py-4 text-[#242321] transition-colors duration-300 hover:text-[#8D8173]"
               >
-                <span className="font-[var(--font-serif)] text-[23px]">
+                <span
+                  className={`text-[23px] ${
+                    isArabic
+                      ? "font-[var(--font-arabic)]"
+                      : "font-[var(--font-serif)]"
+                  }`}
+                >
                   {link.label}
                 </span>
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D8CBB9] text-sm text-[#8D8173] transition-all duration-300 group-hover:border-[#242321] group-hover:bg-[#242321] group-hover:text-white">
-                  {isArabic ? "←" : "↗"}
+                {/* SVG Arrow - Prevents Safari Emoji Rendering */}
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D8CBB9] text-[#8D8173] transition-all duration-300 group-hover:border-[#242321] group-hover:bg-[#242321] group-hover:text-white">
+                  {isArabic ? (
+                    <ArrowLeft
+                      size={16}
+                      strokeWidth={1.6}
+                      className="block"
+                    />
+                  ) : (
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.6}
+                      className="block"
+                    />
+                  )}
                 </span>
               </a>
             ))}
@@ -211,7 +230,12 @@ export default function Navbar() {
             className="mt-5 flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#242321] px-5 text-[11px] font-semibold tracking-[0.13em] text-white transition-colors duration-300 hover:bg-[#8D8173]"
           >
             {isArabic ? "احجز موعدك" : "BOOK AN APPOINTMENT"}
-            <ArrowUpRight size={17} />
+
+            <ArrowUpRight
+              size={17}
+              strokeWidth={1.7}
+              className="block shrink-0"
+            />
           </a>
 
           {/* Mobile Footer */}
