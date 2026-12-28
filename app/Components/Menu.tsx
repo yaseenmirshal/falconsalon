@@ -457,15 +457,19 @@ export default function Services() {
                         </span>
                       </div>
 
-                      <span
-                        dir="ltr"
-                        className="shrink-0 whitespace-nowrap text-lg font-semibold tabular-nums text-[#C6AA7D] sm:text-xl"
-                      >
-                        <span className="mr-1 text-sm font-medium text-[#9A8C78] sm:text-sm">
-                          AED
-                        </span>
-                        {price}
-                      </span>
+                     
+<span
+  dir="ltr"
+  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-lg font-semibold tabular-nums text-[#C6AA7D] sm:text-xl"
+>
+  {price}
+  <img
+    src="/dirhams.png"
+    alt="AED"
+    className="h-4 w-4 object-contain"
+  />
+</span>
+
                     </motion.div>
                   ))}
                 </div>
