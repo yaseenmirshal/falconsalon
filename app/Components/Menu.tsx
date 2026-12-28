@@ -310,42 +310,52 @@ export default function Services() {
           </div>
         </motion.div>
 
-        {/* MOBILE CATEGORY GRID: all categories are visible without horizontal scrolling */}
-        <div className="mb-3 rounded-xl border border-white/10 bg-[#191816] p-1 sm:mb-5 sm:rounded-2xl sm:p-2 lg:hidden">
-          <div className="mb-1 flex items-center justify-between gap-2 px-1 sm:mb-1.5">
-            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-sm sm:text-base" : "text-[10px] uppercase tracking-[0.14em] sm:text-xs"}`}>
-              {isArabic ? "تصفح جميع الخدمات" : "Select Your Service"}
-            </p>
-          </div>
+       
 
-          <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1.5">
-            {categories.map((category) => {
-              const isActive = activeCategory === category.id;
+{/* MOBILE CATEGORY GRID */}
+<div className="mb-4 rounded-xl border border-white/10 bg-[#191816] p-3 sm:mb-5 sm:rounded-2xl sm:p-4 lg:hidden">
+  <div className="mb-3 px-1">
+    <p
+      className={`font-semibold text-[#C6AA7D] ${
+        isArabic
+          ? "text-sm"
+          : "text-xs uppercase tracking-[0.14em]"
+      }`}
+    >
+      {isArabic ? "تصفح جميع الخدمات" : "Select Your Service"}
+    </p>
+  </div>
 
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => setActiveCategory(category.id)}
-                  aria-pressed={isActive}
-                  className={`flex min-h-[36px] min-w-0 items-center justify-center rounded-md border px-1 py-0.5 text-center transition-all duration-200 active:scale-[0.98] sm:min-h-[46px] sm:rounded-lg sm:px-2 sm:py-1 ${
-                    isActive
-                      ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512] shadow-[0_4px_18px_rgba(198,170,125,0.12)]"
-                      : "border-white/10 bg-white/[0.025] text-[#E4DED4] hover:border-[#C6AA7D]/50 hover:bg-white/[0.05]"
-                  }`}
-                >
-                  <span
-                    className={`block w-full whitespace-nowrap text-center font-semibold leading-tight tracking-[-0.025em] ${
-                      isArabic ? "text-xs sm:text-base" : "text-xs sm:text-sm"
-                    }`}
-                  >
-                    {isArabic ? category.nameAr : category.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
+    {categories.map((category) => {
+      const isActive = activeCategory === category.id;
+
+      return (
+        <button
+          key={category.id}
+          type="button"
+          onClick={() => setActiveCategory(category.id)}
+          aria-pressed={isActive}
+          className={`flex min-h-[52px] min-w-0 items-center justify-center rounded-lg border px-2 py-2 text-center transition-all duration-200 active:scale-[0.98] ${
+            isActive
+              ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512] shadow-[0_4px_18px_rgba(198,170,125,0.12)]"
+              : "border-white/10 bg-white/[0.025] text-[#E4DED4] hover:border-[#C6AA7D]/50 hover:bg-white/[0.05]"
+          }`}
+        >
+          <span
+            className={`block w-full text-center font-semibold leading-snug ${
+              isArabic ? "text-sm" : "text-sm"
+            }`}
+          >
+            {isArabic ? category.nameAr : category.name}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</div>
+
+
 
         {/* MENU LAYOUT */}
         <div className="grid items-start gap-7 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[320px_minmax(0,1fr)] xl:gap-14">
