@@ -316,27 +316,46 @@ export default function Services() {
           </div>
         </motion.div>
 
-        {/* MOBILE CATEGORY SELECTOR */}
-        <div className="mb-7 flex gap-2 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden">
-          {categories.map((category) => {
-            const isActive = activeCategory === category.id;
+        {/* MOBILE CATEGORY GRID: all categories are visible without horizontal scrolling */}
+        <div className="mb-7 rounded-2xl border border-white/10 bg-[#191816] p-3 sm:p-4 lg:hidden">
+          <div className="mb-3 flex items-center justify-between gap-3 px-1">
+            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-base" : "text-xs uppercase tracking-[0.18em]"}`}>
+              {isArabic ? "تصفح جميع الخدمات" : "Explore all services"}
+            </p>
+            <span className="text-xs tabular-nums text-[#938A7F]">
+              {categories.length} {isArabic ? "فئة" : "categories"}
+            </span>
+          </div>
 
-            return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => setActiveCategory(category.id)}
-                aria-pressed={isActive}
-                className={`min-h-14 shrink-0 rounded-full border px-5 py-3 font-semibold leading-snug ${isArabic ? "text-xl" : "text-lg"} transition-all duration-300 ${
-                  isActive
-                    ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512]"
-                    : "border-white/15 bg-white/[0.03] text-[#D1C9BD] hover:border-[#C6AA7D]/60"
-                }`}
-              >
-                {isArabic ? category.nameAr : category.name}
-              </button>
-            );
-          })}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {categories.map((category) => {
+              const isActive = activeCategory === category.id;
+
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  aria-pressed={isActive}
+                  className={`flex min-h-[76px] min-w-0 flex-col items-start justify-between rounded-xl border p-3 text-start transition-all duration-200 active:scale-[0.98] sm:min-h-[82px] sm:p-4 ${
+                    isActive
+                      ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512] shadow-[0_4px_18px_rgba(198,170,125,0.12)]"
+                      : "border-white/10 bg-white/[0.025] text-[#E4DED4] hover:border-[#C6AA7D]/50 hover:bg-white/[0.05]"
+                  }`}
+                >
+                  <span className={`text-[10px] font-semibold tabular-nums ${isActive ? "text-[#171512]/65" : "text-[#A18E70]"}`}>
+                    {category.number}
+                  </span>
+                  <span className={`w-full break-words font-semibold leading-snug ${isArabic ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
+                    {isArabic ? category.nameAr : category.name}
+                  </span>
+                  <span className={`mt-1 text-[10px] ${isActive ? "text-[#171512]/65" : "text-[#938A7F]"}`}>
+                    {category.services.length} {isArabic ? "خدمة" : "services"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* MENU LAYOUT */}
