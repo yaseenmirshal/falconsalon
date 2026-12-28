@@ -311,14 +311,14 @@ export default function Services() {
         </motion.div>
 
         {/* MOBILE CATEGORY GRID: all categories are visible without horizontal scrolling */}
-        <div className="sticky top-20 z-20 mb-3 rounded-xl border border-white/10 bg-[#191816]/95 p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:top-24 sm:mb-5 sm:rounded-2xl sm:p-3 lg:hidden">
-          <div className="mb-1.5 flex items-center justify-between gap-2 px-1 sm:mb-2">
-            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-sm sm:text-base" : "text-[11px] uppercase tracking-[0.16em] sm:text-xs"}`}>
-              {isArabic ? "تصفح جميع الخدمات" : "Explore all services"}
+        <div className="mb-3 rounded-xl border border-white/10 bg-[#191816] p-1 sm:mb-5 sm:rounded-2xl sm:p-2 lg:hidden">
+          <div className="mb-1 flex items-center justify-between gap-2 px-1 sm:mb-1.5">
+            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-sm sm:text-base" : "text-[10px] uppercase tracking-[0.14em] sm:text-xs"}`}>
+              {isArabic ? "تصفح جميع الخدمات" : "Select Your Service"}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
+          <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1.5">
             {categories.map((category) => {
               const isActive = activeCategory === category.id;
 
@@ -328,13 +328,17 @@ export default function Services() {
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
                   aria-pressed={isActive}
-                  className={`flex min-h-[42px] min-w-0 items-center justify-center rounded-md border px-1.5 py-1 text-center transition-all duration-200 active:scale-[0.98] sm:min-h-[50px] sm:rounded-lg sm:px-2 sm:py-1.5 ${
+                  className={`flex min-h-[36px] min-w-0 items-center justify-center rounded-md border px-1 py-0.5 text-center transition-all duration-200 active:scale-[0.98] sm:min-h-[46px] sm:rounded-lg sm:px-2 sm:py-1 ${
                     isActive
                       ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512] shadow-[0_4px_18px_rgba(198,170,125,0.12)]"
                       : "border-white/10 bg-white/[0.025] text-[#E4DED4] hover:border-[#C6AA7D]/50 hover:bg-white/[0.05]"
                   }`}
                 >
-                  <span className={`w-full break-words font-semibold leading-tight ${isArabic ? "text-[12px] sm:text-base" : "text-[12px] sm:text-sm"}`}>
+                  <span
+                    className={`block w-full whitespace-nowrap text-center font-semibold leading-tight tracking-[-0.025em] ${
+                      isArabic ? "text-xs sm:text-base" : "text-xs sm:text-sm"
+                    }`}
+                  >
                     {isArabic ? category.nameAr : category.name}
                   </span>
                 </button>
