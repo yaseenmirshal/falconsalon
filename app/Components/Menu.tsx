@@ -277,7 +277,7 @@ export default function Services() {
     <section
       id="services"
       dir={isArabic ? "rtl" : "ltr"}
-      className={`relative overflow-hidden bg-[#11100F] px-5 py-16 text-[#F8F5F0] sm:px-8 sm:py-20 lg:px-12 lg:py-24 ${
+      className={`relative overflow-x-clip bg-[#11100F] px-4 py-8 text-[#F8F5F0] sm:px-8 sm:py-16 lg:px-12 lg:py-24 ${
         isArabic ? "font-[var(--font-arabic)]" : "font-[var(--font-sans)]"
       }`}
     >
@@ -292,42 +292,33 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease }}
-          className="mb-8 flex flex-col justify-between gap-4 border-b border-white/10 pb-7 sm:mb-10 sm:flex-row sm:items-end"
+          className="mb-4 flex flex-col justify-between gap-2 border-b border-white/10 pb-4 sm:mb-10 sm:gap-4 sm:pb-7 sm:flex-row sm:items-end"
         >
           <div>
             <span className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-base tracking-normal" : "text-sm uppercase tracking-[0.24em]"}`}>
               {isArabic ? "تجربة فالكون" : "The Falcon Experience"}
             </span>
 
-            <h2 className="mt-3 font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            <h2 className="mt-1 font-serif text-2xl leading-tight sm:mt-3 sm:text-4xl lg:text-5xl">
               {isArabic ? "الخدمات والعلاجات" : "Services & Treatments"}
             </h2>
           </div>
 
           <div className={`flex items-center gap-3 text-[#A9A096] ${isArabic ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
             <span className="h-px w-8 bg-[#C6AA7D]" />
-            <span>
-              {isArabic ? "12 فئة" : "12 Categories"}
-            </span>
-            <span className="text-white/25">/</span>
-            <span>
-              {isArabic ? "الأسعار بالدرهم" : "Prices in AED"}
-            </span>
+            <span>{isArabic ? "الأسعار بالدرهم" : "Prices in AED"}</span>
           </div>
         </motion.div>
 
         {/* MOBILE CATEGORY GRID: all categories are visible without horizontal scrolling */}
-        <div className="mb-7 rounded-2xl border border-white/10 bg-[#191816] p-3 sm:p-4 lg:hidden">
-          <div className="mb-3 flex items-center justify-between gap-3 px-1">
-            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-base" : "text-xs uppercase tracking-[0.18em]"}`}>
+        <div className="sticky top-20 z-20 mb-3 rounded-xl border border-white/10 bg-[#191816]/95 p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:top-24 sm:mb-5 sm:rounded-2xl sm:p-3 lg:hidden">
+          <div className="mb-1.5 flex items-center justify-between gap-2 px-1 sm:mb-2">
+            <p className={`font-semibold text-[#C6AA7D] ${isArabic ? "text-sm sm:text-base" : "text-[11px] uppercase tracking-[0.16em] sm:text-xs"}`}>
               {isArabic ? "تصفح جميع الخدمات" : "Explore all services"}
             </p>
-            <span className="text-xs tabular-nums text-[#938A7F]">
-              {categories.length} {isArabic ? "فئة" : "categories"}
-            </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
             {categories.map((category) => {
               const isActive = activeCategory === category.id;
 
@@ -337,20 +328,14 @@ export default function Services() {
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
                   aria-pressed={isActive}
-                  className={`flex min-h-[76px] min-w-0 flex-col items-start justify-between rounded-xl border p-3 text-start transition-all duration-200 active:scale-[0.98] sm:min-h-[82px] sm:p-4 ${
+                  className={`flex min-h-[42px] min-w-0 items-center justify-center rounded-md border px-1.5 py-1 text-center transition-all duration-200 active:scale-[0.98] sm:min-h-[50px] sm:rounded-lg sm:px-2 sm:py-1.5 ${
                     isActive
                       ? "border-[#C6AA7D] bg-[#C6AA7D] text-[#171512] shadow-[0_4px_18px_rgba(198,170,125,0.12)]"
                       : "border-white/10 bg-white/[0.025] text-[#E4DED4] hover:border-[#C6AA7D]/50 hover:bg-white/[0.05]"
                   }`}
                 >
-                  <span className={`text-[10px] font-semibold tabular-nums ${isActive ? "text-[#171512]/65" : "text-[#A18E70]"}`}>
-                    {category.number}
-                  </span>
-                  <span className={`w-full break-words font-semibold leading-snug ${isArabic ? "text-base sm:text-lg" : "text-sm sm:text-base"}`}>
+                  <span className={`w-full break-words font-semibold leading-tight ${isArabic ? "text-[12px] sm:text-base" : "text-[12px] sm:text-sm"}`}>
                     {isArabic ? category.nameAr : category.name}
-                  </span>
-                  <span className={`mt-1 text-[10px] ${isActive ? "text-[#171512]/65" : "text-[#938A7F]"}`}>
-                    {category.services.length} {isArabic ? "خدمة" : "services"}
                   </span>
                 </button>
               );
@@ -383,14 +368,6 @@ export default function Services() {
                           : "text-[#D0C9BE] hover:bg-white/[0.06] hover:text-white"
                       }`}
                     >
-                      <span
-                        className={`text-xs tabular-nums ${
-                          isActive ? "text-[#171512]/65" : "text-[#9A8C78]"
-                        }`}
-                      >
-                        {category.number}
-                      </span>
-
                       <span className={`font-medium ${isArabic ? "text-lg leading-8" : "text-base"}`}>
                         {isArabic ? category.nameAr : category.name}
                       </span>
@@ -420,38 +397,19 @@ export default function Services() {
                 transition={{ duration: 0.3, ease }}
               >
                 {/* CATEGORY TITLE */}
-                <div className="flex flex-col gap-3 border-b border-white/10 px-5 py-5 sm:px-7 sm:py-6 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-col gap-2 border-b border-white/10 px-4 py-3 sm:gap-3 sm:px-7 sm:py-6 md:flex-row md:items-center md:justify-between">
                   <div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm font-semibold tracking-wider text-[#C6AA7D] sm:text-base">
-                        {active.number}
-                      </span>
-
-                      <span className="h-px w-7 bg-[#C6AA7D]/60" />
-
-                      <span className={`text-[#928779] ${isArabic ? "text-base" : "text-sm uppercase tracking-[0.18em]"}`}>
-                        {isArabic ? "فئة الخدمات" : "Service Category"}
-                      </span>
-                    </div>
-
-                    <h3 className={`mt-2 font-serif text-[#F8F5F0] ${isArabic ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}>
+                    <h3 className={`mt-1 font-serif text-[#F8F5F0] ${isArabic ? "text-2xl sm:text-4xl" : "text-xl sm:text-3xl"}`}>
                       {isArabic ? active.nameAr : active.name}
                     </h3>
 
-                    <p className={`mt-1 leading-8 text-[#A9A096] ${isArabic ? "text-lg sm:text-lg" : "text-base sm:text-lg"}`}>
+                    <p className={`mt-1 hidden leading-7 text-[#A9A096] sm:block ${isArabic ? "text-lg" : "text-base sm:text-lg"}`}>
                       {isArabic
                         ? active.descriptionAr
                         : active.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 self-start rounded-full border border-white/10 px-3 py-2 md:self-center">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C6AA7D]" />
-                    <span className={`font-medium text-[#D4CABC] ${isArabic ? "text-lg sm:text-lg" : "text-base sm:text-base"}`}>
-                      {active.services.length}{" "}
-                      {isArabic ? "خدمة" : "Services"}
-                    </span>
-                  </div>
                 </div>
 
                 {/* PRICE TABLE HEADER */}
@@ -479,11 +437,7 @@ export default function Services() {
                       }}
                       className="group flex min-h-[62px] items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4 transition-colors duration-200 hover:bg-white/[0.035] sm:min-h-[66px] sm:px-7 md:px-0"
                     >
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="mt-1 text-sm tabular-nums text-[#817665] sm:text-base">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-
+                      <div className="flex min-w-0 items-start">
                         <span className={`leading-8 text-[#E4DED4] transition-colors group-hover:text-[#C6AA7D] ${isArabic ? "text-xl sm:text-xl md:text-lg" : "text-lg sm:text-lg md:text-base"}`}>
                           {isArabic ? nameAr : name}
                         </span>
