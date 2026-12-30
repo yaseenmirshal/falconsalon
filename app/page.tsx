@@ -5,6 +5,7 @@ import About from "./Components/About";
 import Services from "./Components/Services";
 import Menu from "./Components/Menu";
 import Contact from "./Components/Contact";
+import LocationSection from "./Components/Location";
 
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <Services/>
         <Menu/>
         <Contact/>
+        <LocationSection/>
         
         
         

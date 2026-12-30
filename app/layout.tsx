@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import LanguageGate from "./Components/layout/languagegate";
+import WhatsAppButton from "./Components/Whatsappicon";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -92,6 +93,7 @@ export default function RootLayout({
       <body className={`${serif.variable} ${sans.variable}`}>
         <LanguageGate>
         {children}
+        <WhatsAppButton/>
         </LanguageGate>
       </body>
     </html>
