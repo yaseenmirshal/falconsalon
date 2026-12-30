@@ -2,7 +2,7 @@
 "use client";
 
 export default function WhatsAppButton() {
-  const phoneNumber = "971585877668";
+  const phoneNumber = "971585877664";
 
   const message = encodeURIComponent(
     "Hello Falcon Salon, I would like to know more about your services."
