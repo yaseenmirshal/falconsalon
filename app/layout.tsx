@@ -19,7 +19,7 @@ const sans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.com"),
+  metadataBase: new URL("https://falconsalon.com"),
 
   title: {
     default: "Falcon Beauty Lounge | Premium Grooming & Wellness",
@@ -50,16 +50,8 @@ export const metadata: Metadata = {
     title: "Falcon Men Salon",
     description:
       "More than grooming. Experience premium haircuts, beard styling, facial treatments, and wellness services at Falcon Beauty Lounge.",
-    url: "https://your-domain.com",
+    url: "https://falconsalon.com",
     siteName: "Falcon Beauty Lounge",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Falcon Beauty Lounge",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -69,7 +61,7 @@ export const metadata: Metadata = {
     title: "Falcon Beauty Lounge | Premium Grooming & Wellness",
     description:
       "Premium grooming, personal care, and wellness experiences.",
-    images: ["/og-image.jpg"],
+    images: ["/opengraph-image"],
   },
 
   robots: {
