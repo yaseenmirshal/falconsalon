@@ -52,6 +52,14 @@ export const metadata: Metadata = {
       "More than grooming. Experience premium haircuts, beard styling, facial treatments, and wellness services at Falcon Beauty Lounge.",
     url: "https://falconsalon.com",
     siteName: "Falcon Beauty Lounge",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1734,
+        height: 907,
+        alt: "Falcon Gulf Men’s Salon & Spa",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
@@ -61,7 +69,7 @@ export const metadata: Metadata = {
     title: "Falcon Beauty Lounge | Premium Grooming & Wellness",
     description:
       "Premium grooming, personal care, and wellness experiences.",
-    images: ["/opengraph-image"],
+    images: ["/opengraph-image.png"],
   },
 
   robots: {
